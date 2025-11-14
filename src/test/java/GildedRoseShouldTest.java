@@ -1,13 +1,43 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class GildedRoseShouldTest {
 
+    private GildedRose app;
+    private Item[] items;
+
+    @BeforeEach
+    public void setUp() {
+        items = new Item[] {
+            new Item("+5 Dexterity Vest", 10, 20),
+            new Item("Aged Brie", 2, 0),
+            new Item("Aged Brie", 1, 1),
+            new Item("Elixir of the Mongoose", 5, 7),
+            new Item("Sulfuras, Hand of Ragnaros", 0, 80),
+            new Item("Backstage passes to a TAFKAL80ETC concert", 15, 20),
+            new Item("Conjured Mana Cake", 3, 6)
+        };
+        app = new GildedRose(items);
+    }
+
     @Test
-    public void foo() {
-        Item[] items = new Item[] { new Item("foo", 0, 0) };
-        GildedRose app = new GildedRose(items);
+    public void updateTest() {
+        Item[] resultItems = new Item[]{
+            new Item("+5 Dexterity Vest", 9, 19),
+            new Item("Aged Brie", 1, 1),
+            new Item("Aged Brie", 0, 2),
+            new Item("Elixir of the Mongoose", 4, 6),
+            new Item("Sulfuras, Hand of Ragnaros", 0, 80),
+            new Item("Backstage passes to a TAFKAL80ETC concert", 14, 21),
+            new Item("Conjured Mana Cake", 2, 5)
+        };
         app.updateQuality();
-        assertEquals("fixme", app.items[0].name);
+        for (int i = 0; i<items.length; i++) {
+            assertEquals(resultItems[i].name, app.items[i].name);
+            assertEquals(resultItems[i].sellIn, app.items[i].sellIn);
+            assertEquals(resultItems[i].quality, app.items[i].quality);
+           
+        }
     }
 }
