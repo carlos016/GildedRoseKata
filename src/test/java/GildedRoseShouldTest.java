@@ -30,10 +30,13 @@ public class GildedRoseShouldTest {
             new Item("Elixir of the Mongoose", 4, 6),
             new Item("Sulfuras, Hand of Ragnaros", 0, 80),
             new Item("Backstage passes to a TAFKAL80ETC concert", 14, 21),
-            new Item("Conjured Mana Cake", 2, 5)
+            new Item("Conjured Mana Cake", 2, 4)
         };
         app.updateQuality();
-        for (int i = 0; i<items.length; i++) {
+        for (int i = 0; i < items.length; i++) {
+            System.out.println("Testing item: " + app.items[i].name);
+            System.out.println("Expected - sellIn: " + resultItems[i].sellIn + ", quality: " + resultItems[i].quality);
+            System.out.println("Actual   - sellIn: " + app.items[i].sellIn + ", quality: " + app.items[i].quality);
             assertEquals(resultItems[i].name, app.items[i].name);
             assertEquals(resultItems[i].sellIn, app.items[i].sellIn);
             assertEquals(resultItems[i].quality, app.items[i].quality);
